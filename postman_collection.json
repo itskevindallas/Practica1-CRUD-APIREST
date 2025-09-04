@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Practica 1 - Productos (DRF)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear producto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/productos/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Teclado Mec\\u00e1nico\", \"precio\": 899.9, \"stock\": 5}"
+        }
+      }
+    },
+    {
+      "name": "Listar productos (paginado y sort)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/productos/?page=1&limit=10&sort=precio,desc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            ""
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "sort",
+              "value": "precio,desc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtener por id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/productos/1/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "1",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actualizar (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/productos/1/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "1",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Teclado 60%\", \"precio\": 799.9, \"stock\": 10}"
+        }
+      }
+    },
+    {
+      "name": "Borrar",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/productos/1/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "1",
+            ""
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
